@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joonseok | 도전일기 자료실</title>
+  <meta name="description" content="도전일기 · 나에 대한 소개 · 정리한 자료(PDF/구글닥스) 모음" />
+
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --card:#121622;
+      --card2:#0f1420;
+      --text:#eaf0ff;
+      --muted:#a8b3cf;
+      --line:#26304a;
+      --accent:#7c5cff;
+      --accent2:#00ffd1;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 50% -10%, rgba(124,92,255,.30), transparent 55%),
+        radial-gradient(900px 600px at 15% 15%, rgba(0,255,209,.12), transparent 60%),
+        radial-gradient(900px 600px at 90% 30%, rgba(255,210,0,.08), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:1050px; margin:0 auto; padding:26px 16px 60px;}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:14px 14px;
+      border:1px solid var(--line);
+      background: rgba(15,20,32,.65);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .avatar{
+      width:42px; height:42px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(0,255,209,.55));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+    .brand h1{margin:0; font-size:14px; line-height:1.1}
+    .brand p{margin:2px 0 0; font-size:12px; color:var(--muted)}
+    nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .navlink{
+      text-decoration:none;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      transition: .15s transform, .15s background, .15s border-color;
+    }
+    .navlink:hover{transform: translateY(-1px); border-color: rgba(124,92,255,.55); background: rgba(255,255,255,.05); color: var(--text);}
+
+    .hero{
+      margin-top:16px;
+      border:1px solid var(--line);
+      background: rgba(18,22,34,.55);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px 20px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: linear-gradient(90deg, rgba(124,92,255,.25), rgba(0,255,209,.12), rgba(124,92,255,.20));
+      filter: blur(18px);
+      opacity:.75;
+      z-index:0;
+    }
+    .hero > *{position:relative; z-index:1}
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(124,92,255,.14);
+      border:1px solid rgba(124,92,255,.35);
+      font-size:12px; color: var(--text);
+      font-weight: 750;
+    }
+    .title{
+      margin:14px 0 8px;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      max-width: 72ch;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      text-decoration:none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      transition: .15s transform, .15s background, .15s border-color;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(124,92,255,.55); background: rgba(255,255,255,.06)}
+    .btn.primary{border-color: rgba(124,92,255,.55); background: rgba(124,92,255,.14)}
+    .btn small{color: var(--muted); font-weight: 700}
+    .section{
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: rgba(15,20,32,.55);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .section h2{
+      margin:0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: .2px;
+    }
+    .aboutGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px){
+      .aboutGrid{grid-template-columns:1fr}
+      .title{font-size:28px}
+    }
+    .card{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .cardTitle{margin:0; font-weight: 900; font-size: 15px}
+    .cardText{margin:8px 0 0; color: var(--muted); line-height: 1.65; font-size: 13px}
+    .pillRow{display:flex; flex-wrap:wrap; gap:8px; margin-top: 12px}
+    .pill{
+      padding:7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .docsGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 980px){ .docsGrid{grid-template-columns: repeat(2,1fr)} }
+    @media (max-width: 620px){ .docsGrid{grid-template-columns: 1fr} }
+
+    .docCard{
+      text-decoration:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      transition: .15s transform, .15s border-color, .15s background;
+      min-height: 140px;
+    }
+    .docCard:hover{transform: translateY(-2px); border-color: rgba(124,92,255,.55); background: rgba(255,255,255,.05)}
+    .docTop{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .badge{
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(124,92,255,.45);
+      background: rgba(124,92,255,.12);
+      color: var(--text);
+      font-weight: 800;
+      width: fit-content;
+    }
+    .docMeta{color: var(--muted); font-size: 12px; font-weight: 750}
+    .docTitle{margin:0; font-size: 15px; font-weight: 950; line-height: 1.2}
+    .docDesc{margin:0; color: var(--muted); font-size: 13px; line-height: 1.6}
+    .docFoot{margin-top:auto; display:flex; justify-content:space-between; color: var(--muted); font-size: 12px}
+    .arrow{font-weight: 950; color: rgba(234,240,255,.9)}
+
+    footer{
+      margin-top: 18px;
+      text-align:center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .divider{height:1px; background: var(--line); margin: 12px 0}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Top Nav -->
+    <header>
+      <div class="brand">
+        <div class="avatar">J</div>
+        <div>
+          <h1>Joonseok</h1>
+          <p>도전일기 · 자료실</p>
+        </div>
+      </div>
+      <nav>
+        <a class="navlink" href="#welcome">Welcome</a>
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#docs">Docs</a>
+        <a class="navlink" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Welcome -->
+    <section id="welcome" class="hero">
+      <div class="kicker">👋 환영합니다 · Welcome</div>
+      <h2 class="title">내 도전과 성장 과정을 기록하고,<br/>정리한 자료를 공유하는 공간이에요.</h2>
+      <p class="subtitle">
+        여기서는 제가 무엇을 도전하고 있는지, 어떤 방식으로 성장하고 있는지,
+        그리고 그 과정에서 만든 체크리스트/정리자료(PDF/구글닥스)를 한 곳에서 볼 수 있어요.
+      </p>
+
+      <div class="ctaRow">
+        <a class="btn primary" href="#docs">📌 자료 보러가기 <small>(PDF/Docs)</small></a>
+        <a class="btn" href="#about">🙋‍♂️ 나에 대해 <small>(소개)</small></a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <div class="aboutGrid">
+        <div class="card">
+          <h3 class="cardTitle">나는 누구?</h3>
+          <p class="cardText">
+            <!-- 여기만 네 말투로 바꾸면 끝 -->
+            안녕하세요, 저는 <b>___</b>이고 지금 <b>___</b>을(를) 도전 중이에요.
+            매일 루틴, 실패로그, 전/후 비교를 기록하면서 진짜로 성장하는 과정을 보여주려고 합니다.
+          </p>
+          <div class="pillRow">
+            <span class="pill">도전일기</span>
+            <span class="pill">루틴</span>
+            <span class="pill">전/후 비교</span>
+            <span class="pill">성장 기록</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="cardTitle">이 사이트에서 얻을 수 있는 것</h3>
+          <p class="cardText">
+            ✅ 제가 정리한 자료(PDF/Docs)<br/>
+            ✅ 도전 과정에서 쓴 템플릿/체크리스트<br/>
+            ✅ “다음 편/다음 단계”가 보이는 큰 그림
+          </p>
+          <div class="divider"></div>
+          <p class="cardText">
+            <b>추천:</b> 처음 오면 아래 ‘Start Here’ 자료부터 보세요.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Docs -->
+    <section id="docs" class="section">
+      <h2>Docs (PDF / Google Docs)</h2>
+
+      <div class="docsGrid">
+
+        <!-- 카드 1 -->
+        <a class="docCard" href="PASTE_YOUR_PDF_OR_GOOGLE_DOC_LINK_HERE" target="_blank" rel="noopener">
+          <div class="docTop">
+            <div class="badge">Start Here</div>
+            <div class="docMeta">PDF/Docs</div>
+          </div>
+          <h3 class="docTitle">도전일기 릴스 후킹 & 구성 템플릿</h3>
+          <p class="docDesc">후킹 → 본문 구조 → CTA까지 바로 쓰는 템플릿 모음.</p>
+          <div class="docFoot">
+            <span>열기</span><span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 카드 2 -->
+        <a class="docCard" href="PASTE_YOUR_PDF_OR_GOOGLE_DOC_LINK_HERE" target="_blank" rel="noopener">
+          <div class="docTop">
+            <div class="badge">Algorithm</div>
+            <div class="docMeta">PDF/Docs</div>
+          </div>
+          <h3 class="docTitle">Instagram Algorithm & PCR Playbook</h3>
+          <p class="docDesc">조회수보다 중요한 ‘만족도/재방문/전환’을 정리한 문서.</p>
+          <div class="docFoot">
+            <span>열기</span><span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 카드 3 -->
+        <a class="docCard" href="PASTE_YOUR_PDF_OR_GOOGLE_DOC_LINK_HERE" target="_blank" rel="noopener">
+          <div class="docTop">
+            <div class="badge">Routine</div>
+            <div class="docMeta">PDF</div>
+          </div>
+          <h3 class="docTitle">무료 루틴표 / 체크리스트</h3>
+          <p class="docDesc">내가 실제로 쓰는 루틴표/체크리스트 (다운로드/열람).</p>
+          <div class="docFoot">
+            <span>열기</span><span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 카드 4 (추가 예시) -->
+        <a class="docCard" href="PASTE_YOUR_PDF_OR_GOOGLE_DOC_LINK_HERE" target="_blank" rel="noopener">
+          <div class="docTop">
+            <div class="badge">Archive</div>
+            <div class="docMeta">Docs</div>
+          </div>
+          <h3 class="docTitle">도전일기 아카이브</h3>
+          <p class="docDesc">주차별 요약/성과/배운 점 정리 문서.</p>
+          <div class="docFoot">
+            <span>열기</span><span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 카드 5 -->
+        <a class="docCard" href="PASTE_YOUR_PDF_OR_GOOGLE_DOC_LINK_HERE" target="_blank" rel="noopener">
+          <div class="docTop">
+            <div class="badge">Tools</div>
+            <div class="docMeta">PDF</div>
+          </div>
+          <h3 class="docTitle">내가 쓰는 장비/앱 리스트</h3>
+          <p class="docDesc">릴스 제작/학습/루틴에 쓰는 것들을 한 번에 정리.</p>
+          <div class="docFoot">
+            <span>열기</span><span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 카드 6 -->
+        <a class="docCard" href="PASTE_YOUR_PDF_OR_GOOGLE_DOC_LINK_HERE" target="_blank" rel="noopener">
+          <div class="docTop">
+            <div class="badge">Contact</div>
+            <div class="docMeta">Form</div>
+          </div>
+          <h3 class="docTitle">협업/문의 폼(선택)</h3>
+          <p class="docDesc">브랜드/협업/제안이 있다면 여기로.</p>
+          <div class="docFoot">
+            <span>열기</span><span class="arrow">→</span>
+          </div>
+        </a>
+
+      </div>
+
+      <p class="cardText" style="margin-top:12px">
+        <b>링크 넣는 법:</b> 위 카드들의 <code>PASTE_YOUR_PDF_OR_GOOGLE_DOC_LINK_HERE</code> 부분에
+        네 PDF/구글닥스 공유 링크를 붙여넣으면 끝.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="card">
+        <h3 class="cardTitle">연락 / 협업</h3>
+        <p class="cardText">
+          이메일: <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a><br/>
+          인스타: <a href="https://instagram.com/YOUR_ID" target="_blank" rel="noopener">@YOUR_ID</a>
+        </p>
+        <div class="pillRow">
+          <span class="pill">협업</span>
+          <span class="pill">문의</span>
+          <span class="pill">제안</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="y"></span> Joonseok • Built for Reels trust & conversion
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
